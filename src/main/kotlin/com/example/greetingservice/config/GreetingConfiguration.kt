@@ -1,8 +1,7 @@
-package com.example.greetingservice
+package com.example.greetingservice.config
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.stereotype.Component
-
 
 @Component
 @ConfigurationProperties(prefix = "greeting-service")

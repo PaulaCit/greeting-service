@@ -1,5 +1,6 @@
 package com.example.greetingservice.controller
 
+import com.example.greetingservice.config.GreetingConfiguration
 import com.example.greetingservice.model.Greeting
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
@@ -12,7 +13,9 @@ import kotlin.concurrent.atomics.incrementAndFetch
 
 @RequestMapping("/greeting")
 @RestController
-class GreetingController {
+class GreetingController(
+    var configuration: GreetingConfiguration
+) {
 
     @OptIn(ExperimentalAtomicApi::class)
     val counter: AtomicLong = AtomicLong(0)
@@ -20,6 +23,8 @@ class GreetingController {
     @OptIn(ExperimentalAtomicApi::class)
     @GetMapping
     fun greeting(@RequestParam(value = "name", defaultValue = "World") name: String?): Greeting{
-        return Greeting(counter.incrementAndFetch(), "Hello, $name!")
+        var valueName = name
+        if(name!!.isBlank()) valueName = configuration.defaultValue
+        return Greeting(counter.incrementAndFetch(), "${configuration.greeting}, $valueName!")
     }
 }
